@@ -1,0 +1,221 @@
+@import "tailwindcss";
+
+:root {
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+
+  /* Eye-comfort + attractive calming palette */
+  --primary: #0c2523;
+  --primary-dark: #0c2523;
+  --accent: #B45309;
+  --accent-light: #D97706;
+  --bg: #F9F7F2;
+  --bg-alt: #F2EBE1;
+  --card: #FFFEFB;
+  --text: #1E2937;
+  --text-light: #64748B;
+  --border: #E6DFD3;
+  --header-bg: rgba(249, 247, 242, 0.96);
+  --footer-bg: #0F172A;
+}
+
+@theme inline {
+  --color-background: #F9F7F2;
+  --color-foreground: #1E2937;
+  --font-sans: "Geist", "Geist Fallback", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono", "Geist Mono Fallback", ui-monospace, monospace;
+}
+
+body {
+  font-family: var(--font-geist-sans);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  background-color: var(--bg);
+  color: var(--text);
+}
+
+/* Typography polish */
+h1,
+h2,
+.section-title {
+  letter-spacing: -0.025em;
+}
+
+img {
+  max-width: 100%;
+}
+
+.section-title {
+  font-size: 2.25rem;
+  line-height: 1.1;
+  font-weight: 700;
+}
+
+@media (min-width: 768px) {
+  .section-title {
+    font-size: 2.75rem;
+  }
+}
+
+/* Card styles */
+.card {
+  transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1),
+    box-shadow 0.2s cubic-bezier(0.4, 0.0, 0.2, 1),
+    border-color 0.2s;
+  border: 1px solid var(--border);
+  background-color: var(--card);
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 28px -6px rgb(0 0 0 / 0.07), 0 8px 10px -4px rgb(0 0 0 / 0.05);
+  border-color: var(--primary);
+}
+
+/* Service card special */
+.service-card {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.service-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--primary);
+}
+
+.service-card:hover .service-icon {
+  color: var(--primary);
+  transform: scale(1.05);
+}
+
+/* Buttons */
+.btn-primary {
+  background-color: var(--primary);
+  color: white;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-primary:hover {
+  background-color: var(--primary-dark);
+  transform: translateY(-1px);
+}
+
+.btn-secondary {
+  background-color: var(--card);
+  color: var(--primary);
+  border: 1px solid var(--primary);
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-secondary:hover {
+  background-color: var(--bg-alt);
+}
+
+/* Modal */
+.modal {
+  animation: modalEnter 0.2s cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+@keyframes modalEnter {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.985);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Accordion */
+.accordion-content {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease-out, padding 0.2s;
+}
+
+.accordion-content.open {
+  max-height: 200px;
+}
+
+/* Testimonials */
+.testimonial {
+  position: relative;
+}
+
+.testimonial::before {
+  content: '“';
+  position: absolute;
+  top: -10px;
+  left: 12px;
+  font-size: 120px;
+  font-family: Georgia, serif;
+  line-height: 1;
+  color: #EDE8DF;
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* Nav active */
+.nav-link {
+  position: relative;
+  transition: color 0.2s;
+}
+
+.nav-link:hover {
+  color: var(--primary);
+}
+
+.nav-link.active::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background-color: var(--primary);
+}
+
+/* Floating WhatsApp */
+.whatsapp-float {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  z-index: 50;
+  transition: transform 0.2s ease;
+}
+
+.whatsapp-float:hover {
+  transform: scale(1.08);
+}
+
+/* Gallery images */
+.gallery-img {
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.gallery-img:hover {
+  transform: scale(1.04);
+}
+
+/* Form styles */
+.form-input {
+  background: var(--card);
+  color: var(--text);
+  border: 1px solid var(--border);
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.form-input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.12);
+  outline: none;
+}
+
+/* Utilities */
+.line-clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
