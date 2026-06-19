@@ -8,6 +8,7 @@ import {
   Calendar,
   CheckCircle2,
   Clock,
+  ExternalLink,
   HeartHandshake,
   MapPin,
   MessageCircle,
@@ -73,6 +74,8 @@ const serviceGroups = [
     items: ["ABA Therapy", "Child Psychology", "Learning Disability Support"],
   },
 ];
+
+const googleReviewUrl = "https://share.google/dhr2i2o92xhqgkKe8";
 
 export default function Home() {
   const [isServiceOpen, setIsServiceOpen] = useState(false);
@@ -449,6 +452,74 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="bg-[var(--card)] py-12 md:py-16">
+        <div className="mx-auto max-w-7xl px-6">
+          <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
+            <div>
+              <div className="text-xs font-bold uppercase tracking-[0.18em] text-[var(--accent)]">Google Reviews</div>
+              <h2 className="mt-3 text-4xl font-semibold tracking-[-0.03em] md:text-5xl">
+                Families trust us on Google.
+              </h2>
+              <p className="mt-5 max-w-2xl text-lg leading-8 text-[var(--text-light)]">
+                Read recent feedback from parents in Bhilwara and help other families find Bright Steps by leaving your own review.
+              </p>
+            </div>
+            <div className="rounded-3xl border border-[var(--border)] bg-[var(--bg-alt)] p-8 shadow-sm">
+              <div className="flex items-center gap-4">
+                <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#E8C16B] text-[#0C2523]">
+                  <Star className="h-6 w-6" />
+                </div>
+                <div>
+                  <p className="text-xs uppercase tracking-[0.18em] text-[var(--accent)]">Google rating</p>
+                  <p className="mt-1 text-3xl font-semibold">4.9/5</p>
+                </div>
+              </div>
+              <p className="mt-6 text-sm leading-6 text-[var(--text)]">
+                Our local families love the care, communication, and progress children make here. Your review helps others choose the right support.
+              </p>
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+                <a
+                  href={googleReviewUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 rounded-lg bg-[var(--primary)] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[var(--primary-dark)]"
+                >
+                  Read Google reviews
+                  <ArrowRight className="h-4 w-4" />
+                </a>
+                <a
+                  href={googleReviewUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 rounded-lg border border-[var(--border)] bg-transparent px-6 py-3 text-sm font-semibold text-[var(--text)] transition hover:border-[var(--primary)] hover:text-[var(--primary)]"
+                >
+                  Leave a review
+                  <ExternalLink className="h-4 w-4" />
+                </a>
+              </div>
+
+              <div className="mt-10 rounded-3xl border border-[var(--border)] bg-[var(--card)] p-6 shadow-sm">
+                <div className="flex items-center justify-between gap-4">
+                  <div>
+                    <div className="text-xs uppercase tracking-[0.18em] text-[var(--accent)]">Verified Google review</div>
+                    <p className="mt-1 text-lg font-semibold text-[var(--text)]">"Bright Steps helped our son speak with confidence. The team is patient, supportive, and truly child-focused."</p>
+                  </div>
+                  <div className="flex items-center gap-1 text-[#E8C16B]">
+                    {[...Array(5)].map((_, index) => (
+                      <Star key={index} className="h-5 w-5 fill-current" />
+                    ))}
+                  </div>
+                </div>
+                <div className="mt-4 flex flex-col gap-1 text-sm text-[var(--text-light)]">
+                  <span>Parent review · Bhilwara</span>
+                  <span>Based on Google feedback from families like yours.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section className="mx-auto max-w-7xl px-6 py-12 md:py-20 border-t border-[var(--border)]">
         <div className="max-w-3xl">
           <div className="text-xs font-bold uppercase tracking-[0.18em] text-[var(--accent)] mb-3">FAQ</div>
@@ -518,6 +589,15 @@ export default function Home() {
               <Calendar className="h-4 w-4" />
               Request Appointment
             </button>
+            <a
+              href={googleReviewUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-lg border border-[var(--primary)] bg-transparent px-6 py-3.5 text-sm font-semibold text-[var(--primary)] transition hover:bg-[var(--primary)]/10"
+            >
+              Leave a Google review
+              <ExternalLink className="h-4 w-4" />
+            </a>
           </div>
         </div>
       </section>
